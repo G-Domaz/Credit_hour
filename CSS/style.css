@@ -1,0 +1,584 @@
+/*=========================================================
+    Summer Registration System
+    Higher Institute of Tourism & Hotels
+=========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --main:#0c3b68;
+    --main2:#15508a;
+    --gold:#d4af37;
+    --maroon:#7b1e3d;
+    --text:#222;
+    --danger:#d63031;
+    --success:#27ae60;
+    --shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:#eef3f9;
+    color:var(--text);
+    direction:rtl;
+}
+
+/*=========================================================
+                    HEADER
+=========================================================*/
+
+.header{
+    width:100%;
+    background:var(--main);
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 35px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+
+.header-center{
+    text-align:center;
+}
+
+.header-center h1{
+    font-size:28px;
+    margin-top:6px;
+    font-weight:800;
+}
+
+.header-center h2{
+    margin-top:8px;
+    font-size:18px;
+    color:#ffd75e;
+    font-weight:700;
+}
+
+.header-center h3{
+    font-size:16px;
+    font-weight:600;
+}
+
+.year-box{
+    background:#fff;
+    color:var(--main);
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    text-align:center;
+}
+
+/*=========================================================
+                    PAGE TITLE
+=========================================================*/
+
+.page-title{
+    width:90%;
+    margin:25px auto;
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.page-title h1{
+    color:var(--main);
+    font-size:26px;
+    margin-bottom:8px;
+}
+
+.page-title p{
+    color:#777;
+    font-size:15px;
+}
+
+/*=========================================================
+                PANELS (TWO STUDENTS SIDE BY SIDE)
+=========================================================*/
+
+.panels-wrapper{
+    width:96%;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    align-items:start;
+}
+
+.panel{
+    position:relative;
+    background:#fff;
+    border-radius:12px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    border-top:4px solid var(--gold);
+}
+
+.panel-badge{
+    position:absolute;
+    top:-13px;
+    right:18px;
+    background:var(--main);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    padding:5px 16px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.search-title{
+    font-size:16px;
+    color:var(--main);
+    font-weight:bold;
+    margin:8px 0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.loading-indicator{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:600;
+    color:#fff;
+    background:var(--maroon);
+    padding:4px 12px;
+    border-radius:20px;
+}
+
+.search-box{
+    display:flex;
+    gap:8px;
+}
+
+.search-box input{
+    flex:1;
+    height:40px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:0 14px;
+    font-size:14px;
+    min-width:0;
+}
+
+.search-box input:focus{
+    border-color:var(--gold);
+    outline:none;
+}
+
+.search-box button{
+    width:80px;
+    border:none;
+    border-radius:8px;
+    background:var(--gold);
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#c89d14;
+}
+
+/*=========================================================
+                SEARCH RESULTS TABLE
+=========================================================*/
+
+.no-results{
+    padding:10px 0;
+    color:#777;
+    font-size:13px;
+}
+
+.results-table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:8px;
+    overflow:hidden;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.results-table thead{
+    background:var(--main);
+    color:#fff;
+}
+
+.results-table th{
+    padding:8px;
+    font-size:12px;
+}
+
+.results-table td{
+    padding:7px;
+    text-align:center;
+    font-size:12px;
+    border-bottom:1px solid #eee;
+    background:#fff;
+}
+
+.result-row{
+    cursor:pointer;
+}
+
+.result-row:hover td{
+    background:#f0f6ff;
+}
+
+/*=========================================================
+                    STUDENT CARD
+=========================================================*/
+
+.student-card{
+    margin:14px 0;
+    background:#f7faff;
+    border-radius:10px;
+    padding:12px 16px;
+}
+
+.student-info-bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    row-gap:8px;
+}
+
+.info-item{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:0 12px;
+    font-size:13.5px;
+    color:var(--text);
+    border-inline-start:1px solid #d7e2f0;
+    line-height:1.6;
+}
+
+.info-item:first-child{
+    border-inline-start:none;
+    padding-inline-start:0;
+}
+
+.info-item i{
+    color:var(--gold);
+    font-size:12px;
+}
+
+.info-item b{
+    color:var(--main);
+    font-weight:700;
+    white-space:nowrap;
+}
+
+/*=========================================================
+                    COURSES TABLE
+=========================================================*/
+
+.courses-section{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px dashed #e0e0e0;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.section-header h3{
+    color:var(--main);
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.selected-hours{
+    background:var(--main);
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.courses-table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:8px;
+    overflow:hidden;
+    font-size:13px;
+}
+
+.courses-table thead{
+    background:var(--main);
+    color:#fff;
+}
+
+.courses-table th{
+    padding:9px;
+    font-size:12px;
+}
+
+.courses-table td{
+    padding:8px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+    font-size:13px;
+}
+
+.courses-table tbody tr:hover{
+    background:#f8fbff;
+}
+
+.courseCheck{
+    width:17px;
+    height:17px;
+    cursor:pointer;
+    accent-color:var(--success);
+}
+
+.fail{
+    color:#fff;
+    background:var(--danger);
+    padding:3px 10px;
+    border-radius:15px;
+    font-size:11px;
+}
+
+/*=========================================================
+                    PANEL FOOTER (per-student summary)
+=========================================================*/
+
+.panel-footer{
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:13px;
+    color:#444;
+}
+
+.panel-footer b{
+    color:var(--gold);
+    font-size:15px;
+}
+
+.panel-footer .reset-btn{
+    margin-inline-start:auto;
+}
+
+/*=========================================================
+                    BUTTONS
+=========================================================*/
+
+.buttons{
+    width:90%;
+    margin:25px auto;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.preview-btn{
+    background:var(--success);
+    color:#fff;
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:'Cairo';
+}
+
+.preview-btn:hover{
+    background:#219150;
+}
+
+.reset-btn{
+    background:var(--danger);
+    color:#fff;
+    border:none;
+    padding:7px 16px;
+    font-size:13px;
+    border-radius:6px;
+    cursor:pointer;
+    font-family:'Cairo';
+}
+
+.reset-btn:hover{
+    background:#b62a2a;
+}
+
+/*=========================================================
+                    FOOTER
+=========================================================*/
+
+.footer{
+    margin-top:40px;
+    background:var(--main);
+    color:#fff;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:15px;
+}
+
+.footer-center{
+    text-align:center;
+}
+
+.footer i{
+    color:var(--gold);
+}
+
+/*=========================================================
+                    MESSAGE BOX
+=========================================================*/
+
+.message-box{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.40);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+}
+
+.message-content{
+    width:380px;
+    background:#fff;
+    border-radius:12px;
+    padding:35px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.success-icon{
+    font-size:55px;
+    color:var(--success);
+    margin-bottom:15px;
+}
+
+.message-content h2{
+    color:var(--main);
+    margin-bottom:12px;
+}
+
+.message-content p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.message-content button{
+    background:var(--main);
+    color:#fff;
+    border:none;
+    padding:10px 30px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/*=========================================================
+                    PRINT
+=========================================================*/
+
+@media print{
+    body{ background:#fff; }
+    .header{ box-shadow:none; }
+    .buttons,.footer,.search-title,.search-box,.searchResult,.panel-badge{ display:none; }
+    .panels-wrapper{
+        width:100%;
+        gap:10px;
+    }
+    .panel{
+        box-shadow:none;
+        border:1px solid #000;
+    }
+}
+
+/*=========================================================
+                RESPONSIVE
+=========================================================*/
+
+@media(max-width:992px){
+    .header{ flex-direction:column; gap:15px; text-align:center; }
+    .logo{ width:75px; height:75px; }
+    .header-center h1{ font-size:24px; }
+    .header-center h2{ font-size:17px; }
+    .page-title h1{ font-size:22px; }
+    .panels-wrapper{ grid-template-columns:1fr; }
+    .search-box{ flex-direction:column; }
+    .search-box button{ width:100%; height:42px; }
+    .buttons{ flex-direction:column; }
+    .preview-btn{ width:100%; }
+    .section-header{ flex-direction:column; align-items:flex-start; gap:8px; }
+    .courses-table{ display:block; overflow-x:auto; white-space:nowrap; }
+    .panel-footer{ flex-direction:column; align-items:flex-start; }
+    .panel-footer .reset-btn{ width:100%; margin-inline-start:0; }
+}
+
+@media(max-width:576px){
+    .header{ padding:12px; }
+    .page-title,.panel{ padding:14px; }
+    .footer{ flex-direction:column; gap:8px; text-align:center; font-size:13px; }
+    .year-box{ font-size:14px; padding:8px 15px; }
+}
+/*=========================================================
+        SEARCH RESULTS SCROLL + KEYBOARD HIGHLIGHT
+=========================================================*/
+
+.searchResult{
+    max-height:260px;
+    overflow-y:auto;
+    border-radius:8px;
+}
+
+.result-row.active td{
+    background:#eaf1fb;
+}
+
+.searchResult::-webkit-scrollbar{
+    width:8px;
+}
+
+.searchResult::-webkit-scrollbar-thumb{
+    background:var(--main);
+    border-radius:10px;
+}
+
+.courseCheck:disabled{
+    opacity:.35;
+    cursor:not-allowed;
+}
+/*=========================================================
+                    END
+=========================================================*/

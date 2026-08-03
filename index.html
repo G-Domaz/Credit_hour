@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+نظام تسجيل مقررات الفصل الصيفي
+</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet" href="CSS/style.css">
+
+</head>
+
+<body>
+
+<!--========================================================-->
+
+<header class="header">
+
+<div class="header-right">
+
+<img src="images/logo.png" class="logo">
+
+</div>
+
+<div class="header-center">
+
+<h3>
+وزارة التعليم العالي والبحث العلمي
+</h3>
+
+<h1>
+المعهد العالي للسياحة والفنادق بالغردقة
+</h1>
+
+<h2>
+Higher Institute of Tourism & Hotels
+</h2>
+
+</div>
+
+<div class="header-left">
+
+<div class="year-box">
+
+العام الجامعي
+
+<br>
+
+2025 / 2026
+
+</div>
+
+</div>
+
+</header>
+
+<!--========================================================-->
+
+<section class="page-title">
+
+<h1>
+
+<i class="fa-solid fa-book-open-reader"></i>
+
+تسجيل مقررات الفصل الصيفي
+
+</h1>
+
+<p>
+
+Summer Semester Registration System
+
+</p>
+
+</section>
+
+<!--========================================================-->
+
+<section class="panels-wrapper">
+
+<!-- ============== PANEL 1 ============== -->
+<div class="panel" data-panel="1">
+
+<div class="panel-badge">الطالب الأول</div>
+
+<div class="search-title">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+البحث عن الطالب
+
+<span class="loading-indicator" style="display:none;">
+
+<i class="fa-solid fa-circle-notch fa-spin"></i>
+
+جارى التحميل
+
+</span>
+
+</div>
+
+<div class="search-box">
+
+<input type="text" class="searchStudent" placeholder="اسم الطالب / الكود / الرقم القومي">
+
+<button class="btnSearch"><i class="fa-solid fa-search"></i></button>
+
+</div>
+
+<div class="searchResult"></div>
+
+<div class="student-card" style="display:none;">
+
+<div class="student-info-bar">
+
+<span class="info-item"><i class="fa-solid fa-user"></i><b>اسم الطالب:</b> <span class="studentName">-</span></span>
+<span class="info-item"><i class="fa-solid fa-id-card"></i><b>الكود:</b> <span class="studentCode">-</span></span>
+<span class="info-item"><i class="fa-solid fa-address-card"></i><b>الرقم القومي:</b> <span class="nationalID">-</span></span>
+<span class="info-item"><i class="fa-solid fa-layer-group"></i><b>المستوى:</b> <span class="level">-</span></span>
+<span class="info-item"><i class="fa-solid fa-sitemap"></i><b>الشعبة:</b> <span class="department">-</span></span>
+<span class="info-item"><i class="fa-solid fa-circle-check"></i><b>حالة القيد:</b> <span class="status">-</span></span>
+
+</div>
+
+</div>
+
+<div class="courses-section" style="display:none;">
+
+<div class="section-header">
+
+<h3><i class="fa-solid fa-book"></i> المقررات الراسب بها</h3>
+
+<div class="selected-hours"><i class="fa-solid fa-clock"></i> <span class="hoursCount">0</span></div>
+
+</div>
+
+<table class="courses-table">
+
+<thead>
+<tr>
+<th width="12%">اختيار</th>
+<th width="50%">اسم المقرر</th>
+<th width="18%">الساعات</th>
+<th width="20%">الحالة</th>
+</tr>
+</thead>
+
+<tbody class="coursesBody">
+<tr><td colspan="4">اختر طالبًا لعرض المقررات</td></tr>
+</tbody>
+
+</table>
+
+<div class="panel-footer">
+
+<span>عدد المواد: <b class="selectedCourses">0</b></span>
+<span>إجمالي الساعات: <b class="selectedHours">0</b></span>
+
+<button class="reset-btn"><i class="fa-solid fa-rotate-left"></i> إلغاء الاختيار</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ============== PANEL 2 ============== -->
+<div class="panel" data-panel="2">
+
+<div class="panel-badge">الطالب الثاني</div>
+
+<div class="search-title">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+البحث عن الطالب
+
+<span class="loading-indicator" style="display:none;">
+
+<i class="fa-solid fa-circle-notch fa-spin"></i>
+
+جارى التحميل
+
+</span>
+
+</div>
+
+<div class="search-box">
+
+<input type="text" class="searchStudent" placeholder="اسم الطالب / الكود / الرقم القومي">
+
+<button class="btnSearch"><i class="fa-solid fa-search"></i></button>
+
+</div>
+
+<div class="searchResult"></div>
+
+<div class="student-card" style="display:none;">
+
+<div class="student-info-bar">
+
+<span class="info-item"><i class="fa-solid fa-user"></i><b>اسم الطالب:</b> <span class="studentName">-</span></span>
+<span class="info-item"><i class="fa-solid fa-id-card"></i><b>الكود:</b> <span class="studentCode">-</span></span>
+<span class="info-item"><i class="fa-solid fa-address-card"></i><b>الرقم القومي:</b> <span class="nationalID">-</span></span>
+<span class="info-item"><i class="fa-solid fa-layer-group"></i><b>المستوى:</b> <span class="level">-</span></span>
+<span class="info-item"><i class="fa-solid fa-sitemap"></i><b>الشعبة:</b> <span class="department">-</span></span>
+<span class="info-item"><i class="fa-solid fa-circle-check"></i><b>حالة القيد:</b> <span class="status">-</span></span>
+
+</div>
+
+</div>
+
+<div class="courses-section" style="display:none;">
+
+<div class="section-header">
+
+<h3><i class="fa-solid fa-book"></i> المقررات الراسب بها</h3>
+
+<div class="selected-hours"><i class="fa-solid fa-clock"></i> <span class="hoursCount">0</span></div>
+
+</div>
+
+<table class="courses-table">
+
+<thead>
+<tr>
+<th width="12%">اختيار</th>
+<th width="50%">اسم المقرر</th>
+<th width="18%">الساعات</th>
+<th width="20%">الحالة</th>
+</tr>
+</thead>
+
+<tbody class="coursesBody">
+<tr><td colspan="4">اختر طالبًا لعرض المقررات</td></tr>
+</tbody>
+
+</table>
+
+<div class="panel-footer">
+
+<span>عدد المواد: <b class="selectedCourses">0</b></span>
+<span>إجمالي الساعات: <b class="selectedHours">0</b></span>
+
+<button class="reset-btn"><i class="fa-solid fa-rotate-left"></i> إلغاء الاختيار</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--========================================================-->
+
+<section class="buttons">
+
+<button
+class="preview-btn"
+id="previewBtn">
+
+<i class="fa-solid fa-eye"></i>
+
+معاينة قبل الطباعة
+
+</button>
+
+</section>
+<!--========================================================-->
+
+<footer class="footer">
+
+<div class="footer-left">
+
+<i class="fa-solid fa-building-columns"></i>
+
+نظام تسجيل المقررات
+
+</div>
+
+<div class="footer-center">
+
+المعهد العالي للسياحة والفنادق بالغردقة
+
+<br>
+
+Higher Institute of Tourism & Hotels
+
+</div>
+
+<div class="footer-right">
+
+الإصدار 1.0
+
+</div>
+
+</footer>
+
+<!--========================================================-->
+
+<!-- نافذة الرسائل -->
+
+<div id="messageBox" class="message-box" style="display:none;">
+
+<div class="message-content">
+
+<i class="fa-solid fa-circle-check success-icon"></i>
+
+<h2 id="messageTitle">
+
+تمت العملية بنجاح
+
+</h2>
+
+<p id="messageText">
+
+تم حفظ البيانات.
+
+</p>
+
+<button onclick="closeMessage()">
+
+إغلاق
+
+</button>
+
+</div>
+
+</div>
+
+<!--========================================================-->
+
+<!-- JavaScript -->
+
+<script src="JS/script.js"></script>
+
+</body>
+
+</html>

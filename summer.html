@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة تسجيل المقررات - Registration Form</title>
+    <style>
+        /* CSS Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #000;
+        }
+
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-print {
+            background-color: #0056b3;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-print:hover {
+            background-color: #003d82;
+        }
+
+        .form-container {
+            width: 210mm;
+            height: 138mm;
+            background: #fff;
+            margin: 0 auto 10px auto;
+            padding: 10px 20px;
+            border: 2px solid #000;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .header-title {
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .header-logo {
+            text-align: left;
+        }
+
+        .header-logo img {
+            max-width: 100px;
+            max-height: 55px;
+            object-fit: contain;
+        }
+
+        /* Title section */
+        .doc-title {
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            padding: 4px 0;
+            background-color: #e0e0e0;
+            text-decoration: underline;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+        }
+
+        /* Form Details Grid */
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 15px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-row label {
+            white-space: nowrap;
+            margin-left: 5px;
+        }
+
+        .info-row input {
+            border: none;
+            border-bottom: 1px dotted #000;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: normal;
+            padding: 2px 5px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Table Design */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            text-align: center;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 4px;
+            font-size: 12px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        /* لضمان زيادة ارتفاع أسطر البيانات داخل الجدول */
+        tbody tr {
+            height: 38px;
+        }
+
+        /* تثبيت ارتفاع صف العناوين (الهيدر) */
+        thead tr {
+            height: 60px;
+        }
+
+        /* تعديل خلية عدد الساعات المعتمدة لتكون رأسية على سطرين أنيقين */
+        th.wrap-header {
+            writing-mode: vertical-rl !important;
+            transform: rotate(180deg) !important;
+            white-space: normal !important;
+            font-size: 10px !important;
+            font-weight: bold;
+            padding: 2px 1px !important;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        input.td-input {
+            width: 98%;
+            border: none;
+            text-align: center;
+            font-size: 12px;
+            outline: none;
+            background: transparent;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .total-row td {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* Signatures Section */
+        .signatures-container {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .sig-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .sig-item {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .sig-dots {
+            border-bottom: 1px dotted #000;
+            display: inline-block;
+            min-width: 180px;
+            margin-right: 5px;
+            height: 15px;
+        }
+
+        /* Print Settings */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 6mm 8mm 6mm 8mm;
+            }
+
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+                width: 100%;
+            }
+
+            .form-container {
+                border: 2px solid #000 !important;
+                box-shadow: none;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 136mm !important;
+                margin: 0 auto 4mm auto !important;
+                padding: 6px 10px !important;
+                page-break-inside: avoid;
+                box-sizing: border-box !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Print Button -->
+    <div class="no-print">
+        <button class="btn-print" onclick="handlePrint()">طباعة الاستمارة</button>
+    </div>
+
+    <!-- Main Container (Form 1) -->
+    <div class="form-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-title">
+                <strong>وزارة التعليم العالي والبحث العلمي</strong><br>
+                <strong>المعهد العالي للسياحة والفنادق بالغردقة</strong><br>
+                استمارة تسجيل المقررات - الساعات المعتمدة<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;صيف 2025 / 2026 م
+            </div>
+            <div class="header-logo">
+                <img src="images/logo.jpg" alt="شعار المعهد العالي للسياحة والفنادق بالغردقة">
+            </div>
+        </div>
+
+        <!-- Form Main Title -->
+        <div class="doc-title">
+            استمارة تسجيل المقررات Registration Form
+        </div>
+
+        <!-- Student Data -->
+        <div class="student-info">
+            <div class="info-row">
+                <label>كود الطالب:</label>
+                <input type="text" value="20250001" style="border-bottom: none; font-weight: bold;">
+            </div>
+            <div class="info-row">
+                <label>القسم / التخصص:</label>
+                <input type="text" value="السياحة والضيافة" style="border-bottom: none; font-weight: bold;">
+            </div>
+
+            <div class="info-row full-width">
+                <label>اسم الطالب / الطالبة بالعربية:</label>
+                <input type="text" value="ابانوب اشرف عياد جاد" style="border-bottom: none; font-weight: bold;">
+            </div>
+
+            <div class="info-row full-width">
+                <label>اسم الطالب بالإنجليزية:</label>
+                <input type="text" value="" style="width: 90%;">
+                <label style="margin-right: 120px;">البريد الإلكتروني / E-mail:</label>
+                <input type="email" value="">
+            </div>
+
+            <div class="info-row full-width">
+                <label>المستوى:</label>
+                <input type="text" value="الثاني" style="width: 18%; border-bottom: none; font-weight: bold;">
+                <label style="margin-right: 55px;">الفصل الدراسي:</label>
+                <input type="text" value="الصيفـى" style="width: 22%; border-bottom: none; font-weight: bold;">
+                <label style="margin-right: 55px;">رقم الهاتف:</label>
+                <input type="text" value="" style="border-bottom: none;">
+            </div>
+        </div>
+
+        <!-- Courses Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 4%;">م</th>
+                    <th style="width: 11%;">كود المقرر</th>
+                    <th style="width: 26%;">اسم المقرر</th>
+                    <th style="width: 6%;" class="wrap-header">عدد الساعات<br>المعتمدة</th>
+                    <th style="width: 17%;">القائم بالتدريس</th>
+
+                    <th style="width: 4%;">م</th>
+                    <th style="width: 11%;">كود المقرر</th>
+                    <th style="width: 26%;">اسم المقرر</th>
+                    <th style="width: 6%;" class="wrap-header">عدد الساعات<br>المعتمدة</th>
+                    <th style="width: 17%;">القائم بالتدريس</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>1</td>
+                    <td><input type="text" class="td-input" value="ENG 202"></td>
+                    <td><input type="text" class="td-input" value="لغة أجنبية أولى متخصصة (2)"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. أبو الحسن محمد عبد الحميد"></td>
+
+                    <td>3</td>
+                    <td><input type="text" class="td-input" value="THM 211"></td>
+                    <td><input type="text" class="td-input" value="مقدمة في نظم المعلومات المتخصصة"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. جابر جابري"></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td>2</td>
+                    <td><input type="text" class="td-input" value="'X' SL 202"></td>
+                    <td><input type="text" class="td-input" value="لغة أجنبية ثانية متخصصة (2) Ger"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. عز عرابي"></td>
+
+                    <td>4</td>
+                    <td><input type="text" class="td-input" value="THM 212"></td>
+                    <td><input type="text" class="td-input" value="اقتصاديات السياحة والضيافة"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. هيثم فتحي"></td>
+                </tr>
+                <!-- Total Row -->
+                <tr class="total-row">
+                    <td colspan="7" style="text-align: left; padding-left: 15px;">إجمالــــي عــــدد الساعــــــات المعتمــــــدة</td>
+                    <td class="totalHours" style="background-color: #eaeff5;">8</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Signatures & Footer -->
+        <div class="signatures-container">
+            <div class="sig-row" style="justify-content: flex-start; gap: 120px; margin-bottom: 18px;">
+                <div class="sig-item">
+                    <span>توقيع الطالب/ـة:</span>
+                    <span class="sig-dots" style="min-width: 220px;"></span>
+                </div>
+                <div class="sig-item">
+                    <span>التاريخ:</span>
+                    <span style="margin-right: 10px; font-weight: normal;">1 / 8 / 2026 م</span>
+                </div>
+            </div>
+
+            <div class="sig-row" style="justify-content: flex-start; gap: 75px;">
+                <div class="sig-item">
+                    <span>اسم المرشد الأكاديمي:</span>
+                    <span style="margin-right: 5px; font-weight: bold;">د/ جابر جابري</span>
+                </div>
+                <div class="sig-item">
+                    <span>مسئول ش.ط:</span>
+                    <span class="sig-dots" style="min-width: 100px;"></span>
+                </div>
+                <div class="sig-item">
+                    <span>مدير ش.ط:</span>
+                    <span class="sig-dots" style="min-width: 100px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container (Form 2) -->
+    <div class="form-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-title">
+                <strong>وزارة التعليم العالي والبحث العلمي</strong><br>
+                <strong>المعهد العالي للسياحة والفنادق بالغردقة</strong><br>
+                استمارة تسجيل المقررات - الساعات المعتمدة<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;صيف 2025 / 2026 م
+            </div>
+            <div class="header-logo">
+                <img src="images/logo.jpg" alt="شعار المعهد العالي للسياحة والفنادق بالغردقة">
+            </div>
+        </div>
+
+        <!-- Form Main Title -->
+        <div class="doc-title">
+            استمارة تسجيل المقررات Registration Form
+        </div>
+
+        <!-- Student Data -->
+        <div class="student-info">
+            <div class="info-row">
+                <label>كود الطالب:</label>
+                <input type="text" value="20250001" style="border-bottom: none; font-weight: bold;">
+            </div>
+            <div class="info-row">
+                <label>القسم / التخصص:</label>
+                <input type="text" value="السياحة والضيافة" style="border-bottom: none; font-weight: bold;">
+            </div>
+
+            <div class="info-row full-width">
+                <label>اسم الطالب / الطالبة بالعربية:</label>
+                <input type="text" value="ابانوب اشرف عياد جاد" style="border-bottom: none; font-weight: bold;">
+            </div>
+
+            <div class="info-row full-width">
+                <label>اسم الطالب بالإنجليزية:</label>
+                <input type="text" value="" style="width: 90%;">
+                <label style="margin-right: 120px;">البريد الإلكتروني / E-mail:</label>
+                <input type="email" value="">
+            </div>
+
+            <div class="info-row full-width">
+                <label>المستوى:</label>
+                <input type="text" value="الثاني" style="width: 18%; border-bottom: none; font-weight: bold;">
+                <label style="margin-right: 55px;">الفصل الدراسي:</label>
+                <input type="text" value="الصيفـى" style="width: 22%; border-bottom: none; font-weight: bold;">
+                <label style="margin-right: 55px;">رقم الهاتف:</label>
+                <input type="text" value="" style="border-bottom: none;">
+            </div>
+        </div>
+
+        <!-- Courses Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 4%;">م</th>
+                    <th style="width: 11%;">كود المقرر</th>
+                    <th style="width: 26%;">اسم المقرر</th>
+                    <th style="width: 6%;" class="wrap-header">عدد الساعات<br>المعتمدة</th>
+                    <th style="width: 17%;">القائم بالتدريس</th>
+
+                    <th style="width: 4%;">م</th>
+                    <th style="width: 11%;">كود المقرر</th>
+                    <th style="width: 26%;">اسم المقرر</th>
+                    <th style="width: 6%;" class="wrap-header">عدد الساعات<br>المعتمدة</th>
+                    <th style="width: 17%;">القائم بالتدريس</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>1</td>
+                    <td><input type="text" class="td-input" value="ENG 202"></td>
+                    <td><input type="text" class="td-input" value="لغة أجنبية أولى متخصصة (2)"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. أبو الحسن محمد عبد الحميد"></td>
+
+                    <td>3</td>
+                    <td><input type="text" class="td-input" value="THM 211"></td>
+                    <td><input type="text" class="td-input" value="مقدمة في نظم المعلومات المتخصصة"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. جابر جابري"></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td>2</td>
+                    <td><input type="text" class="td-input" value="'X' SL 202"></td>
+                    <td><input type="text" class="td-input" value="لغة أجنبية ثانية متخصصة (2) Ger"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. عز عرابي"></td>
+
+                    <td>4</td>
+                    <td><input type="text" class="td-input" value="THM 212"></td>
+                    <td><input type="text" class="td-input" value="اقتصاديات السياحة والضيافة"></td>
+                    <td><input type="number" class="td-input hours" value="2" oninput="calculateTotalHours()"></td>
+                    <td><input type="text" class="td-input" value="د. هيثم فتحي"></td>
+                </tr>
+                <!-- Total Row -->
+                <tr class="total-row">
+                    <td colspan="7" style="text-align: left; padding-left: 15px;">إجمالــــي عــــدد الساعــــــات المعتمــــــدة</td>
+                    <td class="totalHours" style="background-color: #eaeff5;">8</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Signatures & Footer -->
+        <div class="signatures-container">
+            <div class="sig-row" style="justify-content: flex-start; gap: 120px; margin-bottom: 18px;">
+                <div class="sig-item">
+                    <span>توقيع الطالب/ـة:</span>
+                    <span class="sig-dots" style="min-width: 220px;"></span>
+                </div>
+                <div class="sig-item">
+                    <span>التاريخ:</span>
+                    <span style="margin-right: 10px; font-weight: normal;">1 / 8 / 2026 م</span>
+                </div>
+            </div>
+
+            <div class="sig-row" style="justify-content: flex-start; gap: 75px;">
+                <div class="sig-item">
+                    <span>اسم المرشد الأكاديمي:</span>
+                    <span style="margin-right: 5px; font-weight: bold;">د/ جابر جابري</span>
+                </div>
+                <div class="sig-item">
+                    <span>مسئول ش.ط:</span>
+                    <span class="sig-dots" style="min-width: 100px;"></span>
+                </div>
+                <div class="sig-item">
+                    <span>مدير ش.ط:</span>
+                    <span class="sig-dots" style="min-width: 100px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function calculateTotalHours() {
+            let containers = document.querySelectorAll('.form-container');
+            
+            containers.forEach(container => {
+                let hourInputs = container.querySelectorAll('.hours');
+                let total = 0;
+
+                hourInputs.forEach(input => {
+                    let val = parseFloat(input.value);
+                    if (!isNaN(val)) {
+                        total += val;
+                    }
+                });
+
+                let totalCell = container.querySelector('.totalHours');
+                if (totalCell) {
+                    totalCell.innerText = total;
+                }
+            });
+        }
+
+        document.addEventListener('input', function(e) {
+            if (e.target && e.target.classList.contains('hours')) {
+                calculateTotalHours();
+            }
+        });
+
+        function getCourseSlots(container) {
+            const rows = container.querySelectorAll('table tbody tr:not(.total-row)');
+            const slots = [];
+
+            rows.forEach(row => {
+                const cells = row.children;
+                [0, 5].forEach(offset => {
+                    slots.push({
+                        codeInput: cells[offset + 1].querySelector('input'),
+                        nameInput: cells[offset + 2].querySelector('input'),
+                        hoursInput: cells[offset + 3].querySelector('input'),
+                        instructorInput: cells[offset + 4].querySelector('input')
+                    });
+                });
+            });
+
+            return slots;
+        }
+
+        function fillContainer(container, entry) {
+            const infoRows = container.querySelectorAll('.student-info .info-row');
+            const codeField = infoRows[0].querySelector('input');
+            const deptField = infoRows[1].querySelector('input');
+            const nameField = infoRows[2].querySelector('input');
+            const levelPhoneInputs = infoRows[4].querySelectorAll('input');
+            const levelField = levelPhoneInputs[0];
+            const phoneField = levelPhoneInputs[2];
+
+            codeField.value = entry ? (entry.student.code || '') : '';
+            deptField.value = entry ? (entry.student.department || '') : '';
+            nameField.value = entry ? (entry.student.name || '') : '';
+            levelField.value = entry ? (entry.student.level || '') : '';
+            phoneField.value = entry ? (entry.student.mobile || '') : '';
+
+            const advisorItem = Array.from(container.querySelectorAll('.sig-item')).find(item =>
+                item.children[0] && item.children[0].textContent.includes('المرشد الأكاديمي')
+            );
+            if (advisorItem && advisorItem.children[1]) {
+                advisorItem.children[1].textContent = entry ? (entry.student.advisor || '') : '';
+            }
+
+            const slots = getCourseSlots(container);
+            const courses = entry ? entry.courses : [];
+
+            slots.forEach((slot, i) => {
+                const course = courses[i];
+                slot.codeInput.value = '';
+                slot.nameInput.value = course ? course.name : '';
+                slot.hoursInput.value = course ? course.hours : '';
+                slot.instructorInput.value = '';
+            });
+        }
+
+        const API_URL = "https://script.google.com/macros/s/AKfycbxGfPfpl3i_mX63l0SguhvjXc4UmDdEEWy121Tii3u-B9xoj3tFr2uhGvRGCl9v7NNV/exec";
+
+        let printPayload = [];
+        let alreadyLogged = false;
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const raw = params.get('data');
+            if (!raw) return;
+
+            try {
+                printPayload = JSON.parse(decodeURIComponent(raw));
+            } catch (err) {
+                console.error('تعذر قراءة بيانات الطباعة', err);
+                return;
+            }
+
+            const containers = document.querySelectorAll('.form-container');
+            containers.forEach((container, i) => {
+                fillContainer(container, printPayload[i] || null);
+            });
+
+            calculateTotalHours();
+        }
+
+        function logRegistration() {
+            if (alreadyLogged || !printPayload || printPayload.length === 0) return;
+            alreadyLogged = true;
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'register', payload: printPayload })
+            }).catch(err => console.error('تعذر ترحيل بيانات التسجيل', err));
+        }
+
+        function handlePrint() {
+            logRegistration();
+            window.print();
+        }
+
+        window.onload = function () {
+            loadFromURL();
+            calculateTotalHours();
+        };
+    </script>
+</body>
+</html>
